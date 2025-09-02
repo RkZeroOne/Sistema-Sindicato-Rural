@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Lista de Associados</h2>
+<a href="/add_associado" class="btn btn-rural mb-3">Adicionar Novo Associado</a>
+
+{% if associados %}
+<table class="table table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>Endereço</th>
+            <th>Modalidade</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for associado in associados %}
+        <tr>
+            <td>{{ associado[0] }}</td>
+            <td>{{ associado[1] }}</td>
+            <td>{{ associado[2] }}</td>
+            <td>{{ associado[3] }}</td>
+            <td>{{ associado[4] }}</td>
+            <td>
+                {% if session.is_admin == 1 %}
+                <a href="#" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir este associado?')">Excluir</a>
+                {% else %}
+                <a href="/solicitar_exclusao/{{ associado[0] }}" class="btn btn-sm btn-warning">Solicitar Exclusão</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Nenhum associado cadastrado.</div>
+{% endif %}
+{% endblock %}

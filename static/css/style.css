@@ -1,0 +1,58 @@
+body {
+    background-color: #f5f5dc; /* Bege claro para lembrar terra/campo */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 2px solid #8B4513; /* Marrom para lembrar madeira */
+}
+
+.rural-header {
+    text-align: center;
+    color: #2E8B57; /* Verde escuro para representar vegetação */
+    margin-bottom: 30px;
+}
+
+.rural-header img {
+    max-width: 150px;
+    margin-bottom: 15px;
+}
+
+.btn-rural {
+    background-color: #8B4513; /* Marrom */
+    border-color: #8B4513;
+    color: white;
+}
+
+.btn-rural:hover {
+    background-color: #654321;
+    border-color: #654321;
+    color: white;
+}
+
+.rural-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #8B4513;
+    font-size: 0.9em;
+}
+
+.admin-panel {
+    background-color: #f8f9fa;
+    border-left: 5px solid #8B4513;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.delete-request {
+    background-color: #fff8dc;
+    border-left: 5px solid #ffd700;
+    padding: 15px;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="admin-panel">
+    <h2>Solicitações de Exclusão</h2>
+    <p>Gerencie as solicitações de exclusão de associados.</p>
+    
+    {% if solicitacoes %}
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>ID</th>
+                <th>Associado</th>
+                <th>Solicitado por</th>
+                <th>Motivo</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for solicitacao in solicitacoes %}
+            <tr>
+                <td>{{ solicitacao[0] }}</td>
+                <td>{{ solicitacao[1] }}</td>
+                <td>{{ solicitacao[2] }}</td>
+                <td>{{ solicitacao[3] }}</td>
+                <td>{{ solicitacao[4] }}</td>
+                <td>
+                    {% if solicitacao[5] == 'pendente' %}
+                    <span class="badge badge-warning">Pendente</span>
+                    {% elif solicitacao[5] == 'aprovada' %}
+                    <span class="badge badge-success">Aprovada</span>
+                    {% else %}
+                    <span class="badge badge-danger">Rejeitada</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if solicitacao[5] == 'pendente' %}
+                    <a href="/processar_solicitacao/{{ solicitacao[0] }}/aprovar" class="btn btn-sm btn-success" onclick="return confirm('Tem certeza que deseja aprovar esta exclusão?')">Aprovar</a>
+                    <a href="/processar_solicitacao/{{ solicitacao[0] }}/rejeitar" class="btn btn-sm btn-danger">Rejeitar</a>
+                    {% else %}
+                    <span class="text-muted">Processada</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info">Não há solicitações de exclusão pendentes.</div>
+    {% endif %}
+</div>
+{% endblock %}

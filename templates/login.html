@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-container">
+    <div class="rural-header">
+        <img src="{{ url_for('static', filename='images/logo_sindicato.png') }}" alt="Logo Sindicato Rural">
+        <h2>Sindicato Rural de Frutal</h2>
+        <p>Portal do Produtor Rural</p>
+    </div>
+    
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    
+    <form method="POST" action="/login">
+        <div class="form-group">
+            <label for="username">Usuário:</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Senha:</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-rural btn-block">Entrar</button>
+    </form>
+    
+    <div class="rural-footer">
+        <p>Apoiando o homem do campo desde 1975</p>
+    </div>
+</div>
+{% endblock %}

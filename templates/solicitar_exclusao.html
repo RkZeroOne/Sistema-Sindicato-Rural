@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-warning text-dark">
+        <h2>Solicitar Exclusão de Associado</h2>
+    </div>
+    <div class="card-body">
+        <h5>Você está solicitando a exclusão do associado:</h5>
+        <p><strong>Nome:</strong> {{ associado[1] }}</p>
+        <p><strong>CPF:</strong> {{ associado[2] }}</p>
+        
+        <div class="alert alert-warning">
+            <strong>Atenção!</strong> Esta solicitação será analisada pelo administrador do sistema.
+        </div>
+        
+        <form method="POST" action="/solicitar_exclusao/{{ associado[0] }}">
+            <div class="form-group">
+                <label for="motivo"><strong>Motivo da Exclusão:</strong></label>
+                <textarea class="form-control" id="motivo" name="motivo" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-warning" onclick="return confirm('Tem certeza que deseja solicitar a exclusão deste associado?')">Enviar Solicitação</button>
+            <a href="/associados" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

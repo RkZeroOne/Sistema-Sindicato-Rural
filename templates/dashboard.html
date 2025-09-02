@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron" style="background-color: #f5f5dc;">
+    <h1 class="display-4">Bem-vindo, {{ session.username }}!</h1>
+    <p class="lead">Sistema de Gerenciamento do Sindicato Rural de Frutal</p>
+    <hr class="my-4">
+    <p>Utilize o menu para navegar entre as opções do sistema.</p>
+</div>
+
+<!-- Gráficos de Status de Pagamento -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title mb-0">Status de Pagamento dos Associados</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="graficoStatus" width="400" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title mb-0">Percentual de Associados por Status</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="graficoPorcentagem" width="400" height="300"></canvas>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <span class="badge badge-success p-2">Em dia: {{ porcentagem_em_dia }}%</span>
+                        </div>
+                        <div>
+                            <span class="badge badge-danger p-2">Inadimplentes: {{ porcentagem_inadimplentes }}%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">Associados</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Gerencie o cadastro de associados do sindicato.</p>
+                <a href="/associados" class="btn btn-rural">Ver Associados</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">Novo Cadastro</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Adicione um novo associado ao sindicato.</p>
+                <a href="/add_associado" class="btn btn-rural">Cadastrar</a>
+            </div>
+        </div>
+    </div>
+    
+    {% if session.is_admin == 1 %}
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="card-title mb-0">Administração</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Acesse as funções administrativas do sistema.</p>
+                <a href="/usuarios" class="btn btn-rural">Gerenciar Usuários</a>
+                <a href="/solicitacoes_exclusao" class="btn btn-rural mt-2">Solicitações de Exclusão</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    // Dados para os gráficos
+    const dadosStatus = {
+        labels: ['Em dia', 'Inadimplentes'],
+        datasets: [{
+            label: 'Quantidade de Associados',
+            data: [{{ total_em_dia }}, {{ total_inadimplentes }}],
+            backgroundColor: ['#28a745', '#dc3545'],
+            borderColor: ['#1e7e34', '#bd2130'],
+            borderWidth: 1
+        }]
+    };
+
+    const dadosPorcentagem = {
+        labels: ['Em dia', 'Inadimplentes'],
+        datasets: [{
+            data: [{{ porcentagem_em_dia }}, {{ porcentagem_inadimplentes }}],
+            backgroundColor: ['#28a745', '#dc3545'],
+            hoverOffset: 4
+        }]
+    };
+
+    // Configuração dos gráficos
+    window.onload = function() {
+        const ctxStatus = document.getElementById('graficoStatus').getContext('2d');
+        const graficoStatus = new Chart(ctxStatus, {
+            type: 'bar',
+            data: dadosStatus,
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const ctxPorcentagem = document.getElementById('graficoPorcentagem').getContext('2d');
+        const graficoPorcentagem = new Chart(ctxPorcentagem, {
+            type: 'pie',
+            data: dadosPorcentagem,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    };
+</script>
+{% endblock %}
